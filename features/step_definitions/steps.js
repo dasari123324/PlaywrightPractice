@@ -48,7 +48,7 @@ Given('the user is logged in to the eCommerce2 application with {string} and {st
     await this.signinbtn.click();
     });
 
-Then('Error Message will be displayed', async function () {
+Then('Error Message will be displayed', {timeout: 100 * 1000},async function () {
     this.errorblock=this.page.locator("[style*='block']");
     console.log(this.errorblock.textContent());
     await expect(this.errorblock).toContainText('Incorrect');

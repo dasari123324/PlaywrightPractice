@@ -19,3 +19,5 @@ test('Network Request Intercepting test', async({page})=>{
         await page.locator("button:has-text('View')").first().click();
         await page.pause();
 })
+
+// Intercept the network call and send another request url to be replaced

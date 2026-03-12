@@ -1,4 +1,4 @@
-class APIUtils
+export class APIUtils
 {
     constructor(apicontext,payload)
     {
@@ -41,4 +41,4 @@ class APIUtils
     }
 
 }
-module.exports = {APIUtils};
+//module.exports = {APIUtils};
