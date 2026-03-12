@@ -29,17 +29,19 @@ test('Network Call interception test', async ({ page }) => {
     // Intercepting = API Response -> Playwright fake response -> Browser -> Front End
 
     await page.route('https://rahulshettyacademy.com/api/ecom/order/get-orders-for-customer/*',
-        async route => {
-            const response = await page.request.fetch(route.request());
-            let body = JSON.stringify(fakePayLoadOrders);
-            route.fulfill(
-                {
-                    response,
-                    body,
-                }
-            )
-        }
-    )
+        async route =>  
+            {
+                const response = await page.request.fetch(route.request());
+                let body = JSON.stringify(fakePayLoadOrders);
+                route.fulfill
+                (
+                    {
+                        response,
+                        body,
+                    }
+                )
+            }
+        )
 
     await page.getByText('ORDERS').first().click();
     await page.waitForResponse("https://rahulshettyacademy.com/api/ecom/order/get-orders-for-customer/*")

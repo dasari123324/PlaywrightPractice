@@ -7,7 +7,7 @@ test('Testing Zerostep AI Example',async({page})=>{
     const aiArgs = {test,page};
     await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
     await ai('Enter "rahulshettyacademy" as Username',aiArgs);
-    await ai('Enter "learning" as Password',aiArgs);
+    await ai('Enter "Learning@830$3mK2" as Password',aiArgs);
     await ai('Click on Login Button',aiArgs);
     await page.waitForTimeout(8_000);
     await ai('Click on Add button for iPhone X',aiArgs);

@@ -21,11 +21,12 @@ await loginpage.LoginAction(email,password);
 const dashboardpage = new DashboardPage(page);
 await dashboardpage.searchProductName(ProductName);
 await dashboardpage.navigateToCart();
+
 const cartpage = new CartPage(page)
-cartpage.navigateToCheckout();
+await cartpage.navigateToCheckout();
 
 const checkoutpage = new CheckoutPage(page);
-checkoutpage.checkoutpageactions('Ind',' India');
+await checkoutpage.checkoutpageactions('Ind',' India');
 
 const confirmationpage = new ConfirmationPage(page);
 const orderId = await confirmationpage.confirmationmessagewindow();

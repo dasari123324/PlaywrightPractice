@@ -1,0 +1,692 @@
+Not everything can or should be automated. For example, usability and exploratory testing require human judgment, Captcha and 
+OTP flows are intentionally designed to prevent automation, and certain real-world interactions like biometrics or hardware 
+sensor behavior need manual verification. That’s why I believe in balancing manual and automated 
+testing based on ROI and context.
+------------------------ Time and Space Complexity --------------------------
+
+Time and Space Complexity are concepts from algorithm analysis that help us understand how efficient a piece of code is, 
+especially when the input size increases. These are very important in coding interviews and in writing optimized programs.
+
+Time Complexity
+Time Complexity measures how the running time of an algorithm increases as the input size increases.
+It does not measure actual time (seconds).
+Instead, it measures the number of operations performed by the algorithm.
+We represent time complexity using Big O Notation (O).
+
+Constant Time O(1) - No matter how large the array is, the function performs only one operation.
+Time Complexity - O(1)
+Example -   function getFirstElement(arr) 
+            {
+              return arr[0];
+            }
+In the above example - no matter the input, it always returns the first element and runs only once
+
+Linear Time O(n) - Operations grow proportionally to input size.
+Time Complexity - O(n)
+Exmple - function printNumbers(n) {
+            for (let i = 0; i < n; i++) {
+              console.log(i);
+              }
+          }
+          If n = 10 → loop runs 10 times
+          If n = 100 → loop runs 100 times
+
+Quadratic Time O(n²) - 
+Time Complexity - O(n²)
+Example - function printPairs(arr) {
+            for (let i = 0; i < arr.length; i++) {
+                for (let j = 0; j < arr.length; j++) {
+                    console.log(arr[i], arr[j]);
+                  }
+                }
+            }
+
+            If array size = n
+
+            Outer loop → runs n times
+            Inner loop → runs n times
+            n * n = n²
+
+Space Complexity
+Space Complexity measures how much extra memory an algorithm uses.
+Memory includes - variables, arrays, objects, recursion stack
+
+Constant Space - Memory does not depend on input size.
+Space Complexity - O(1)
+Example - function sum(a, b) {
+            return a + b;
+          }
+Only two variables are used.
+
+Linear Space - Space increases linearly to input size
+Space Complexity - O(n)
+Example - function createArray(n) {
+  let arr = [];
+
+  for (let i = 0; i < n; i++) {
+    arr.push(i);
+  }
+
+  return arr;
+}
+If n increases, the size of the array increases.
+
+Recursion Space - 
+Space Complexity - O(n)
+Example - function factorial(n) {
+  if (n === 0) return 1;
+  return n * factorial(n - 1);
+}
+Each recursive call is stored in the call stack.
+If n = 5
+factorial(5)
+factorial(4)
+factorial(3)
+factorial(2)
+factorial(1)
+
+
+  
+
+---------------------------- Playwright ---------------------------------------
+Timeouts 
+- spec timeouts are set to 30 secs by default but can be configured in config.js as "timeout: 40*1000"
+- Assertion timeouts can also be configured globally as "expect: { timeout: 5000 }" // 5 secs
+
+- By default playwright runs test in headless mode
+- To run tests in headed mode, use "npx playwright test --headed"
+- Locators will automatically wait for elements to be visible,enabled,dom attached before performing actions.
+- To run tests in a specific browser, use "npx playwright test --project=chromium" or "npx playwright test --project=firefox" or "npx playwright test --project=chromium --headed"
+- To run tests in parallel, use "npx playwright test --workers=4" (default is number of CPU cores)
+- To run tests in serial mode, use "npx playwright test --workers=1"
+- To run tests in a specific file, use "npx playwright test tests/example.spec.js"
+- To run tests with a specific tag, use "npx playwright test --grep @smoke"
+- To run test with inspector, use "npx playwright test --debug"
+- To generate a report after test execution, use "npx playwright show-report"
+- To generate a report using allure - npx playwright test --reporter=allure-playwright
+  Steps to generate allure report: after the above step, we need to run these commands
+    allure generate allure-results --clean - generates the allure report from the allure-results directory and cleans the directory after generation
+    allure open allure results - opens the generated allure report in the browser
+- To generate a report using line - npx playwright test --reporter=line
+- Codegen - use "npx playwright codegen <url>" to generate code for interactions with the specified URL. 
+  This is useful for quickly generating test code based on user interactions with the application.
+- npx playwright test --ui - opens a web-based UI for running and debugging tests. 
+  This allows you to run tests, view test results, and debug tests in a more interactive way.
+- To Run tests with a different config file, use "npx playwright test --config=custom.config.js"
+- To retry tests up to 3 times, use "npx playwright test --retries=3"
+- We can setup projects under config.js and for the project configurations we can setup use object with screenshot,trace,browser and other modes
+  and run "npx playwright test --project = safari (project name)"
+  If we will not give projects in cmd - then it will run all the projects from config.js
+
+- Playwright.config.js 
+    - To give viewport = Have this in the project settings under use object of the project
+      viewport: {width:720,height:720}
+      Then the browser will open with the above mentioned size - USed for web responsive testing.
+    - We can also set what device the test to run in the project settings, with this parameter in the use object
+      ...devices['iPhone11'] - when we enter ...devices it gives the options to select the devices.
+    - If the website has SSL Certificate error - clicking on advanced and continue page - we can bypass this by adding the following parameter
+     ignoreHttpsErrors:true - ignore and continue loading the webpage
+    - If any webpage asks for location permission access, we can add this directly like this under project
+      permission:['geolocation']
+    - screenshot : 'on' - takes a screenshot of the page after each test and saves it in the specified directory. 
+      It can be configured in config.js as "screenshot: 'on'", "screenshot: 'only-on-failure'", or "screenshot: 'off'".
+    - trace : 'on' - records a trace of the test execution and saves it in the specified directory. 
+      It can be configured in config.js as "trace: 'on'", "trace: 'retain-on-failure'", or "trace: 'off'".
+    - reporter: 'html' - generates an HTML report after test execution and saves it in the specified directory. 
+      It can be configured in config.js as "reporter: 'html'", "reporter: 'list'", "reporter: 'dot'", etc.
+      To have all reporters at the same time, use "reporter: [['html'], ['list'], ['dot']]"
+    - retry: 10 - retries failed tests up to the specified number of times.
+      It can be configured in config.js as "retries: 0" (default), "retries: 1", "retries: 2", etc in global config level
+    - workers: 1 - runs tests in serial mode by using only one worker thread.
+    - video: 'on' - takes a video of the page for every test execution.
+      It can be configured in config.js as "video: 'on' / 'off / 'retain-on-failure' / 'on-first-retry'
+    - logs,screenshot,video,trace - can bee seen in the report that is generated.
+
+- package.json file 
+  - "scripts": {
+      "test": "npx playwright test",
+      "test:headed": "npx playwright test --headed",
+      "test:debug": "npx playwright test --debug",
+      "test:report": "npx playwright show-report",
+      "test:allure": "npx playwright test --reporter=allure-playwright"
+    } - allows you to define custom scripts for running tests with different configurations.
+    To run the above scripts, we need to use "npm run test:headed" or "npm run scriptName"
+
+- What can be done with playwright inspector ? 
+  - Locators can be found by clicking on elements in the application and the correspondi ng code will be generated in the inspector.
+  - Actions can be performed on the elements and the corresponding code will be generated in the inspector.
+  - Assertions can be performed on the elements and the corresponding code will be generated in the inspector.
+  - Debugging of code can be done by setting breakpoints and stepping through the code.
+  - Languages can be switched between JavaScript, TypeScript, Python, and C# to generate code in the desired language.
+
+- What can be done using playwright codegen ? 
+  - Record interactions with the application and generate test code based on those interactions.
+  - Generate code for locators, actions, and assertions based on user interactions with the application.
+  - Everything happens within the playwright inspector, which is opened when you run "npx playwright codegen <url>"
+
+- allTextContent() - returns the text content of all elements matching the locator as an array of strings.
+    It retruns all the hidden texts, extra spaces and line breaks, Doesnt apply css rules and faster.
+- allInnerTexts() - returns the inner text of all elements matching the locator as an array of strings.
+    Returns the rendered visible texts, doesnt include hidden elements, removes whitespace, respects css visibility
+- allInnerHTMLs() - returns the inner HTML of all elements matching the locator as an array of strings.
+    Returns the HTML inside the element, Full HTML Markup, includes tags and does not strip anything.
+- allValues() - returns the value of all elements matching the locator as an array of strings.
+    Returns all value attributes from <option> elements inside a <select> dropdown.
+    Used for: Validating dropdown values.
+- allAttributes(name) - returns the value of the specified attribute for all elements matching the locator as an array of strings.
+    Returns the value of a specific attribute for all matched elements.You must pass the attribute name.
+
+- expect.soft(seatsAfterBooking === seatsBeforeBooking - 1);
+    This will not work as passed a boolean expression to expect instead of using a matcher like toBe(). 
+    Playwright expect requires an actual value and a matcher for comparison.
+    SO we Use this - await expect.soft(seatsAfterBooking).toBe(seatsBeforeBooking - 1);
+
+- waitforloadstate('networkidle') - waits for the network to be idle (no network connections for at least 500 ms)
+- waitforloadstate('domcontentloaded') - waits for the DOMContentLoaded event to be fired
+- waitforloadstate('load') - waits for the load event to be fired
+
+- selectoption("dropdown option text") - selects an option from a dropdown menu
+
+- parseInt() works ONLY IF:
+      ✔ Number is at the beginning
+      ❌ If text comes first → it fails
+    So its better to use regex like this 
+    const text = await targetCard.getByText('seat').first().innerText();
+    const seatsBeforeBooking = parseInt(text.match(/\d+/)[0], 10);
+
+- Playwright inspector - use "npx playwright test --debug" to open the inspector and debug tests step by step. 
+  You can also set breakpoints in the code and inspect the state of the application at any point during the test execution.
+
+- toBeChecked() - asserts that a checkbox or radio button is checked
+- toBeDisabled() - asserts that an element is disabled
+- toBeEditable() - asserts that an element is editable
+- toBeEmpty() - asserts that an element is empty (has no text content)
+- toBeFocused() - asserts that an element is focused
+- toBeHidden() - asserts that an element is hidden (not visible)
+- toBeVisible() - asserts that an element is visible
+- toContainText() - asserts that an element contains the specified text
+- toHaveAttribute() - asserts that an element has the specified attribute with the expected value
+- toHaveClass() - asserts that an element has the specified class
+- toHaveCount() - asserts that a locator has the expected number of elements
+- toHaveCSS() - asserts that an element has the specified CSS property with the expected value
+- toHaveId() - asserts that an element has the specified id
+- toHaveText() - asserts that an element has the specified text content
+- toHaveValue() - asserts that an element has the specified value
+- isChecked() - returns true if a checkbox or radio button is checked, false otherwise
+- isDisabled() - returns true if an element is disabled, false otherwise
+- isEditable() - returns true if an element is editable, false otherwise
+- isEmpty() - returns true if an element is empty (has no text content), false otherwise
+- uncheck() - unchecks a checkbox or radio button
+
+- await to be used where the action is being performed
+
+- promise.all - used to perform multiple actions in parallel and wait for all of them to complete before proceeding.
+
+- textcontent() - returns the text content of an element, including hidden text and text from child elements. 
+  It does not include any HTML tags or attributes. It is useful for getting the raw text content of an element without 
+  any formatting or styling.
+- valueInput() - returns the value of an input element, such as a text field or textarea. 
+  It is useful for getting the current value of an input element
+- inputValue() - returns the value of an input element, such as a text field or textarea.
+
+- waitFor() - waits for a specific condition to be met before proceeding with the test. 
+  It can be used to wait for an element to be visible,
+- tagname:has-text('text') - locates an element with a specific tag name that contains the specified text. 
+  For example, "div:has-text('Hello')" will locate a div element that contains the text "Hello".
+
+- getByRole() - locates an element by its ARIA (Accessible RIch Internet Applications) role. 
+  It can be used to locate elements such as buttons, links, headings, etc. 
+  For example, "getByRole('button', { name: 'Submit' })" will locate a button element with the name "Submit".
+- getByPlaceholder() - locates an input element by its placeholder text. 
+  For example, "getByPlaceholder('Enter your name')" will locate an input element with the placeholder text "Enter your name".
+- getByLabel() - locates an input element by its associated label text. 
+  For example, "getByLabel('Username')" will locate an input element that is associated with a label containing the text "Username".
+- getByText() - locates an element by its text content. 
+  For example, "getByText('Welcome')" will locate an element that contains the text "Welcome".
+- page.locator("locator").filter({hasText:'text'}) - locates an element that matches the specified locator and contains the specified text. 
+  For example, "page.locator('div').filter({hasText:'Hello'})" will locate a div element that contains the text "Hello".
+
+- trace.playwright.dev - opens the trace viewer in the browser, allowing you to analyze the trace of the test execution. 
+  You can view the sequence of actions, network requests, console logs, and more to debug and optimize your tests.
+- allure reporter - 
+
+- goBack() - navigates back to the previous page in the browser history.
+- goForward() - navigates forward to the next page in the browser history.
+
+- Pop-Ups
+  - page.on('dialog',dialog=>dialog.accept()); - handles pop-up dialogs by accepting them. 
+    This is useful for handling alerts, confirms, and prompts that may appear during test execution.
+  - page.on('dialog',dialog=>dialog.dismiss()); - handles pop-up dialogs by dismissing them. 
+    This is useful for handling alerts, confirms, and prompts that may appear during test execution.
+  - page.on('popup',popup=>{ // handles new browser windows or tabs that may open during test execution.
+      // Perform actions on the popup page
+      popup.close(); // Closes the popup after performing necessary actions
+    });
+  - New Page handling
+      const [newpage]=await Promise.all(
+        [context.waitForEvent('page'), // This is used to handle a child window and to be used before the click event
+            await documentlink.click()]);
+
+- MOuse & Keyboard Operations 
+    - hover() - simulates hovering over an element, which can trigger hover effects or tooltips.
+    - dragAndDrop(source, target) - simulates dragging an element from a source location to a target location.
+    - keyboard.type(text) - simulates typing text using the keyboard.
+    - keyboard.press(key) - simulates pressing a specific key on the keyboard, such as "Enter" or "Tab".
+    - mouse.move(x, y) - simulates moving the mouse to the specified coordinates (x, y) on the page.
+    - mouse.down() - simulates pressing the mouse button down.
+    - mouse.up() - simulates releasing the mouse button.
+    - mouse.click(x, y) - simulates clicking the mouse at the specified coordinates (x, y) on the page. 
+      This is a combination of mouse.move(), mouse.down(), and mouse.up() in one step.
+    - mouse.dblclick(x, y) - simulates double-clicking the mouse at the specified coordinates (x, y) on the page. 
+      This is a combination of two mouse.click() actions in quick succession.
+    - locator.dblclick() 
+
+- "a[href*='lifetime-access']:visible" - locates a visible anchor element with an href attribute that contains the substring 'lifetime-access'. 
+  The ":visible" pseudo-class ensures that only elements that are currently visible on the page are selected. 
+  This is useful for interacting with elements that may be hidden or not rendered on the page.
+
+- page.locator('#displayed-text').screenshot({path:'element.png'}) - takes a screenshot of a specific element located by the selector '#displayed-text' and saves it as 'element.png'. 
+  This is useful for capturing the visual state of a specific element during test execution, especially for debugging or documentation purposes.
+- page.screenshot({path:'hide.jpg'}) - takes a screenshot of the entire page and saves it as 'hide.jpg'. 
+  This is useful for capturing the overall state of the page during test execution, especially for debugging or documentation purposes.
+- Visual Testing - Playwright can be used for visual testing by taking screenshots of the page or specific elements and comparing them to baseline images. 
+  This can help identify visual regressions or changes in the UI. 
+  Tools like "pixelmatch" can be used to compare screenshots and generate a diff image highlighting the differences.
+- expect(await page.screenshot()).toMatchSnapshot('landing.png') - takes a screenshot of the page and compares it to a baseline image named 'landing.png'. 
+  If the screenshot does not match the baseline image, the test will fail and a diff image will be generated showing the differences. 
+  This is useful for visual regression testing to ensure that the UI has not changed unexpectedly.
+  If the baseline image does not exist, it will be created during the first test run and fails the test. 
+  Subsequent test runs will compare the new screenshots to the existing baseline image.
+
+- By default, tests run in serial mode for the tests present in a single file.
+- By default, tests files will run in parallel with each other.
+- To run tests in parallel within a single file, you can use the "test.describe.parallel" block to group tests that should run in parallel. 
+  For example:
+  test.describe.parallel('Parallel Tests', () => {    - test.describe.serial('Parallel Tests', () => {  for serial execution
+    test('Test 1', async ({ page }) => {
+      // Test code for Test 1
+    });
+
+    test('Test 2', async ({ page }) => {
+      // Test code for Test 2
+    });
+  });
+- test.describe.configure({mode:'parallel'}) - configures all tests within the describe block to run in parallel. 
+  This is an alternative to using "test.describe.parallel" and achieves the same result of running tests in parallel within the block.
+- test.describe.configure({mode:'serial'}) - configures all tests within the describe block to run in serial mode. 
+  This is useful when you have tests that depend on each other or when you want to ensure that tests run in a specific order.
+  If this is added, if one test fails, the rest of the tests in the block will be skipped.
+  If this is not added, if one test fails, the rest of the tests in the block will continue to run.
+- This describle should be placed above the tests in the file.
+
+- test.skip - skips a specific test. 
+  For example, "test.skip('Test 1', async ({ page }) => { ... })" will skip the test named "Test 1".
+- test.only - runs only a specific test. 
+  For example, "test.only('Test 1', async ({ page }) => { ... })" will run only the test named "Test 1" and skip all other tests in the file. 
+  This is useful for focusing on a specific test during development or debugging.
+- test.step - allows you to define a step within a test, which can be used to group related actions and assertions together. 
+  This can help improve the readability and organization of your tests. 
+  For example:
+  test('Test with steps', async ({ page }) => {
+    await test.step('Step 1: Navigate to the page', async () => {
+      await page.goto('https://example.com');
+    });
+
+    await test.step('Step 2: Perform some actions', async () => {
+      // Perform actions on the page
+    });
+
+    await test.step('Step 3: Assert some conditions', async () => {
+      // Perform assertions on the page
+    });
+  });
+- test.fixme - marks a test as needing a fix. 
+  For example, "test.fixme('Test 1', async ({ page }) => { ... })" will mark the test named "Test 1" as needing a fix. 
+  This is useful for indicating that a test is currently broken or needs attention, without skipping it entirely.
+- test.fail - marks a test as expected to fail. 
+  For example, "test.fail('Test 1', async ({ page }) => { ... })" will mark the test named "Test 1" as expected to fail. 
+  This is useful for indicating that a test is currently failing due to a known issue, without causing the entire test suite to fail.
+- test.describe.skip - skips all tests within a describe block. 
+  For example, "test.describe.skip('Skipped Tests', () => { ... })" will skip all tests within the "Skipped Tests" describe block.
+- test.describe.only - runs only the tests within a specific describe block.
+- test.describe.fixme - marks all tests within a describe block as needing a fix.
+- test.describe.fail - marks all tests within a describe block as expected to fail.
+
+- Convert JS to JSON - We need to use JSON.stringify(jsobject)
+  JSON - JavaScript Object Notation
+- Convert JSON to JS -> First we need to convert JSON to string and then string to JS 
+  JSON.parse(JSON.stringify("data"))
+- We can pass testdata from the JSON file, 
+    - Create a JSON file with data
+    - Import that to the test file and assign a variable
+    - Call data.username at the variables
+    - For parameterization - We use a for loop before test
+      for (const data of dataset) {} - We have the test steps in the curly braces and call data from the json file by exporting and importing.
+
+- Assertions
+  - Auto-Retrying Assertions - assertions will retry until the assertion passes, or the assertion timeout is reached.
+  - Non Retrying ASsertions- Non-Retrying Assertions - These assertions allow to test any conditions, but do not auto-retry.
+  - Soft Assert - Records the failure but continues execution.
+    When to Use - Multiple UI validations on same page
+    And the next steps doesnt depend on this step
+  - HArd Assert - Stops test execution immediately if it fails.
+    When to Use - Critical validations that are essential for the test flow / Further steps depend on this condition
+    Example - If user is not on dashboard, no point continuing.
+  - Custom expect message - You can specify a custom expect message as a second argument to the expect function, 
+    for example: await expect(page.getByText('Name'), 'should be logged in').toBeVisible();
+    This message will be shown in reporters, both for passing and failing expects, providing more context about the assertion.
+
+- Fixture - A reusable setup object that provides data, configuration, or services to your test.
+  It prepares something before test runs. Inbuilt Fixture - page,browser,context,request
+  For example - 
+    - we can create a Login fixture and call it in the test, in this case - the test always starts with a logged in view
+      as the fixture executes first.
+    - We can also create a test-data fixture and use that fixture as parameter in the test.
+
+
+
+
+--------------------------- API INtegration ----------------------------
+
+- page.addInItScriptt() - allows you to add a script that will be executed before any other scripts on the page. 
+  This is useful for setting up global variables, mocking APIs, or performing any necessary setup before the page loads.
+  Using this we set the token in the local storage before the page loads, so that we can bypass the login process and directly access the authenticated pages in our tests.
+  Syntax - 
+  page.addInitScript((value) => {
+    window.localStorage.setItem("token",value);
+}, token );
+
+- Do not treat playwright as API testing tool, it is still web automation tool - but you can use features of API to minimze the code or
+  to reduce the flakiness of the UI tests.
+
+- StorageState - should login via UI and then follow the below steps in beforeall
+  - It should be done on a context level so that any new pages opened will have the storage state of that user.
+    await context. storageState({path:'state.json'}) - saves the storage state of the context to a file named 'state.json'. 
+    This includes cookies, local storage, and session storage data. 
+    This is useful for preserving the authenticated state of a user across different test runs or for sharing the storage state between different tests.
+  - Injecting the storage state into a new context - 
+    const webContext = await browser.newContext({storageState:'state.json'}) - creates a new browser context using the storage state from the 'state.json' file.
+  - StorageState can be declared when creating a new context or it can be declared globally in the config file 
+    so that all contexts will have the same storage state.
+    Config File - 
+    use: {
+      storageState: 'state.json'
+    }
+
+- Debug API Test Steps - Add the run cmd in package.json as script and from the search User Debug npm Command and 
+  it fetches the script.
+  Then from search type - > Debug: npm script and select the script to run in debug mode.
+  Add breakpoints and hover over variables to see if the API responses are coming as expected and to debug the API test steps.
+  - We can also check from trace for the test runs under trace.playwright.dev to see the API request and responses and debug the API test steps.
+
+- page.route() - In Playwright is used for intercepting and modifying network requests. It's a powerful tool for API test automation that lets you control how your application communicates with backend services.
+    Main use cases:
+    Mock API responses - Return fake data instead of hitting real APIs
+    Block requests - Prevent certain resources from loading (images, analytics, etc.)
+    Modify requests - Change headers, body, or URL before they're sent
+    Modify responses - Alter the data coming back from APIs
+    Test error scenarios - Simulate network failures or error responses
+
+- To log the request URL's and Response URL's - 
+    await page.on('request',request=>console.log(request.url()));
+    await page.on('response',response=>console.log(response.url(),response.status()));
+
+- OAuth 2.0 - OAuth 2.0 is an authorization framework used to securely access protected APIs without sharing user credentials. 
+It works using tokens.
+When a user authenticates, the server generates an Access Token and a Refresh Token.
+
+The Access Token is short-lived and is used in the API request header (Authorization: Bearer token) to access protected resources.
+The Refresh Token is long-lived and is used to generate a new access token when the old one expires without requiring the user to 
+log in again.
+From an API testing perspective, we validate token generation, API access with valid tokens, rejection of expired or 
+invalid tokens, and the refresh token flow to ensure secure authentication and authorization.
+
+Client registers with google server for authorization access - Gets client ID and Client secret ID -> The we sign in and redirects to 
+google login -> client hits authorization server to get the token -> Client will use this code and hit the resource server and 
+gets the info of the user.
+----------------------- JS / TS ----------------------------
+
+- "Find highest & lowest without sorting"
+  let max = Math.max(...expenses)  // Math.max() - doesnt accept an array as an argument, it accepts individual numbers.
+  let min = Math.min(...expenses)  // So we used spread operator to spread the elements of the expenses array as individual arguments to the Math.max() and Math.min() functions.
+- Spread operator (...) - used to expand an array into individual elements. 
+  For example, "Math.max(...expenses)" will find the maximum value in the "expenses" array by spreading its elements as individual arguments to the Math.max function.
+- Spread Operator - Take all elements inside expenses and spread them into a new array. 
+  For example, 
+  "let newExpenses = [...expenses]" will create a new array called "newExpenses" that contains all the elements from the "expenses" array.
+  "let newExpenses = expenses" will create a new variable "newExpenses" that references the same array as "expenses".
+
+- array.sort() - Used for sorting string arrays in alphabetical order. 
+  For example, "let sortedArray = array.sort()" will sort the elements of the "array" in alphabetical order and return a new sorted array.
+  But if there is a capital letter in the array, it will be sorted before the lowercase letters.
+  array.sort((a,b)=> a.localeCompare(b)) - Used for sorting string arrays in alphabetical order while ignoring case sensitivity.
+  array.sort((a,b)=>b.localeCompare(a)) - Used for sorting string arrays in reverse alphabetical order while ignoring case sensitivity.
+- array.reverse() - Doesnt sort the array but reverses the order of the elements in the array. 
+  For example, "let reversedArray = array.reverse()" will reverse the order of the elements in the "array" and return a new array with the reversed order.
+- let SumOfNumbers = (a,b)=>a+b  - Arrow function - A concise way to write functions in JavaScript. - Function Expression
+- function SumOfNumbers(a,b){ return a+b } - Function Declaration
+
+- Var Keyword
+  Scope is global if declared globally
+  Scope is local if declared inside a function
+  Scope is global if declared inside a block (if, for, while) - var does not have block scope "{}" and only function scoped
+  reassigning and redeclaring both are possible 
+ 
+- Let Keyword 
+  Scope is global if declared globally
+  Scope is local if declared inside a function
+  Scope is local if declared inside a block (if, for, while) - let has block scope "{}"
+  reassigning is allowed with let but redclaring is not
+
+- Const Keyword 
+  Scope is global if declared globally
+  Scope is local if declared inside a function
+  Scope is local if declared inside a block (if, for, while) - const has block scope "{}"
+  reassiging and redeclaring both are not possible 
+
+- Getter Method - A method that allows you to define a property that can be accessed like a 
+  regular property but is computed dynamically when accessed.
+- Setter Method - A method that allows you to define a property that can be set like a regular 
+  property but is computed dynamically when set.
+- Getters and setters - Allow controlled access and validation when reading or updating object properties.
+
+- Math.random() - generates a random decimal number between 0 (inclusive) and 1 (exclusive)
+- Math.random() * 100 - generates a random decimal number between 0 (inclusive) and 100 (exclusive)
+- Math.floor(Math.random()*100) - generates a random integer between 0 (inclusive) and 100 (exclusive) by 
+  first generating a random decimal number and then rounding it down to the nearest whole number using Math.floor().
+- Date.now() -  returns the number of milliseconds elapsed since January 1, 1970 00:00:00 UTC. Epoch Timer
+  
+- TypeScript - A superset of JavaScript that adds static typing and other features to the language. (TS = JS + Add Ons)
+- Execution of TS File - TS file cannot be executed directly, it needs to be converted to JS file and then execute using node
+  Example - demo.ts -> cmd to convert ts to js -> tsc demo.ts -> js file created -> demo.js -> execute js file -> node demo.js
+- Playwright supports TS out of the box, so we can write our tests in TS and execute them without any additional configuration. 
+  When we run the tests, Playwright will automatically transpile the TS code to JS and execute it.
+- Static Typing - In TypeScript, you can define the type of a variable when you declare it.
+- Strong Typing - In TypeScript, once a variable is assigned a type, it cannot be changed to a different type.
+- Compile Time Errors - TypeScript checks for type errors during the compilation process, before the code is executed.
+- Even if there are compile time errors in the TypeScript code, it will still be transpiled to JavaScript and executed.
+
+- for (var item in student) {} - for...in - is used for objects and it iterates over keys (prperty names)
+  If we want vales - we need to use student[item]
+  If we use for...in on arrays - it gives indexes
+- for (var item of student) {} - for ... of - is used for iterables (arrays,strings,maps,sets) - It iterates over values directly
+  We cant use this on objects as they are not iterable by default
+- forEach() - is an array method used to iterate over each element in an array.
+  Works only on arrays / Cannot break or continue / does not return a new array 
+    const users = ["Admin", "User", "Guest"];
+      users.forEach((user) => 
+      {
+        console.log(`Validating user: ${user}`);
+      });
+
+  ---------------------------- Jenkins -----------------------------
+
+- Install Jenkins and configure
+- Create a new item -> Freestyle project
+- Give Path (Use Custom Workspace)
+  - Git - If your project is in git repo - give Git link
+  - Custom WorkSpace - Give the path of your project in local system
+- Build -> Add build step -> Execute command
+  Give commands that are present in package.json - "npm run test:headed"
+- We can parameterize the execution from Jenkins
+  - Select "This build is parameterized" -> Add Parameter -> Choice Parameter
+      - Name - GIve a Name for the parameter - "Browser"  
+      - Choices - Give the choices for the parameter - "chromium", "firefox", "chromium headed"
+  - Now in the Execute command step, we can use the parameter as "npm run test:$Browser" - this will run the tests based on the choice selected for the "Browser" parameter.
+  - Variable should be added like this - MacOs - "$Browser" and Windows - "%Browser%"
+  - In the project - We will get Build with Parameters option - where we can select the choices and run the tests accordingly.
+  - Selected option will be passed as an environment variable to the command - so we can use it in the command to run tests.
+- We can schedule the runs from project configurations
+  - Build Triggers -> Build periodically -> Give the cron expression for scheduling the builds
+    for example, "H 0 * * *" will run the build every day at midnight.
+                  To run the build every hour - "H * * * *"
+    Cron Expression - MINUTE HOUR DAY_OF_MONTH MONTH DAY_OF_WEEK
+    *  *  *  *  *
+    |  |  |  |  |
+    |  |  |  |  └── Day of Week (0 to 7) (Sunday = 0 or 7)m 
+    |  |  |  └──── Month (1 to 12)
+    |  |  └────── Day of Month (1 to 31)
+    |  └──────── Hour (0 to 23)
+    └────────── Minute (0 to 59)
+    Symbol	Meaning
+      *	    Every value
+      ,	    Multiple values
+      -	    Range
+      */	  Step
+      H	    Jenkins hash (randomized) - If applied, it will run randomly during 0 - 60 minutes
+- Build Now - to run the build
+
+-------------------------------- AI & MCP -----------------------------
+
+- MCP - Model Context Protocol servers
+      It is a Protocol and using this protocol we will connect external sources to LLM to perform operations.
+      These acts as a key components in enabling AI models, particularly LLMs to interact securely with external tools, data sources and services.
+- A Model Context Protocol (MCP) server that provides browser automation capabilities using Playwright. 
+  This server enables LLMs to interact with web pages through structured accessibility snapshots, bypassing the need for 
+  screenshots or visually-tuned models.
+- Playwrght Agents - 
+      - Planner - Gives Test scenarios, Test Planner
+      - Generator - Generates Test scripts
+      - Healer - Repair the failing tests 
+- LLM - Large Language Model, Core engine where it takes our question and gives answer through a chatbot like chatbot.
+      They are trained on vast amount of data, enabling them to understand human language process context and generate meaningful responses.
+- AI assistants - These include tooks like chatgpt, copilot and other Gen AI powered solutions that assist us to enhance productivity by 
+      providing intelligent suggestions and automating repetitive tasks. 
+- AI Agents - LLM + MCP Servers = These are autonomous systems that perceive their environment, make decisions and take actions to achieve specific goals with minimal
+      human intervention, like tesla cars
+- HOw secure LLM's are - 
+      - Companies are Hosting LLM's on their own servers with no data retention policy ensuring that the AI does not store or use data for model training
+      - Implementing API Gateway Controls - Using API gateways/controls to check what data is being sent to external LLM's to filter and restrict
+      - Using Offline LLM's - LLM's run locally on their servers, keeping all data within control and this approach often comes with performance issues.
+- Prompt Engineering - AI output depends on
+      Context - PRovide background info
+      COnstraints - Set clear rules and limits
+      Clarity - BE explicit about output format
+      Having these in your prompts will reduce the AI hallucination and give almost accurate results.
+      Poor Prompts -> Hallucinations -> Waster Tokens -> Wasted Time
+      Role Definition + Constraints + Clarity = Actionable results
+    Types of Prompting
+    -  Zero Shot Prompting - No examples, AI guesses format
+    -  Few Shot Prompting - Give examples to guide output
+    - Chain of Thought Prompting - Ask AI to explain reasoning
+    - Iterative Prompting - Refine and improvde over multiple turns
+- We need manual intervention in judging if the answers provided by AI is suitable for our project or not.
+- Token - Chunk of text that LLM process - could be a word, part of word.
+      They are like building blocks, generally 4 or 5 characters equals 1 token.
+      It includes both input and output.
+      Total Tokens per request = Input Tokens + Output tokens
+- Context Window Limit - LLMs have context window limit - Maximum tokens it can keep in memory
+      If the converstation thread exceeds the limit - it will  drop older messages (foirgetting earlier context)
+- Best PRactises to Save Tokens - 
+      - Be precise from starts
+      - Remove Unnecessary filler words
+      - Summarize or restate imp info
+      - Use 3 C's
+      - Split larger tasks into smaller parts
+- Different MCP Servers - Playwright, mysql, Rest API MCP, Local File reader, excel MCP
+- Smithery.ai - a Repo where we can find all the MCP's
+- Sub Agents - We can create custom chatmodes by selecting a tool for each chatmode - from github copilot by creating custom mode
+- Instead of having one agent doing all the tool work - we can have each agent doing a specific task 
+- Having all tools in one agent -  Overload , Took Complexity, No Parallelization
+- Agentic AI - AGentic AI refers to AI systems that can autonomously take actions and make decisions to achieve goals, rather than just responding to prompts
+      - Autonomy - Makes decision without constant human guidance
+      - Agency - Takes initiative to solve problems
+      - Orchestration - 
+- AI agent = LLM + MCP && Agentic AI = Multi AGent System + Goal Oriented Design && Multi AGent System = Multiple AI Agents + Coordination
+
+- AI POwered Testing Tools - For INtelligent AUtomation
+      They are helpful for Creating Automation Script, Self Healing Tests, Intelligent Reporting
+        - Test Rigor -  
+        - Testim - 
+        - TestSigma - 
+        - TEst Grid - 
+-------------------------------- Cucumber & Gherkin ---------------------
+- Cucumber Framework - A format which uses gherkin language to execute the tests, this will be easily understandable for everyone
+      who is non-technical.
+- We will run the same code but just another flavour of interface we are adding on top of our tests with gherkin language
+- Keywords 
+      - Feature - High level functionality being tested
+      - Background - Runs before every scenario in the feature
+      - Rule - define a business rule under a feature (optional)
+      - Scenario Level Keywords
+        - Scenario - Single Test case
+        - Scenario Outline - Used for data driven testing
+          - Examples - Used to give test data  (Used with Scenario Outline)
+      - Step Keywords
+        - Given - PreCondition (Setup)
+        - When - Action
+        - Then - Expected Outcome
+        - And - Adds another step
+        - But - Adds a negative or contrasting step
+      - Data Handling Keywords 
+        - Data Tables - Structured Test Data (Used for tabular input)
+      - tags - Used to group / filter scenarios
+      - Hooks
+        - Before - Runs before each scenario
+        - After - Runs after each scenario
+        - Before All / After All - Runs once before / after all scenarios
+- Cucumber = BDD Layer && Playwright = Automation Engine
+- Cucumber Test cases are written under .feature files 
+- Underlying automation code is written in step definition files which connect the cucumber key words and steps.
+- To Run Cucumber Feature files - npx cucumber-js --exit
+- To run a specific feature files - npx cucumber-js features/login.feature --exit
+- To run a feature file with a tag - npx cucumber-js --tags "@smoke" --exit
+- To run and generate a report - npx cucumber-js --exit --formaat html:cucumber-report.html
+- To retry failed scenario - npx cucumber-js --exit --retry:2
+- this. is a world constructor which can be used where it can be accessed across all the step definitions.
+- Folder Structure for cucumber
+      - Main Folder - Features - All the folders and files will be under this.
+      - Feature files are present directly under this
+      - Support - This has hooks.js to have before ater and all the other pre and post steps
+      - Step_Definitions - This has the automation code which connects the feature files to execute the logic
+- Cucumber doesnt have page or browser fixture, so we have to import playwright and launch the browser instance.  
+      Example -         
+          const browser = await playwright.chromium.launch({ headless: false });
+          const context = await browser.newContext();
+          this.page = await context.newPage(); 
+- Tags can be added at the hooks as well and they will run only when the scenarios also has the same tags.
+- By default - Cucumber can run scenarios in a feature file paralelly but cannot run 2 feature files paralell.
+      - We can scenarios in a file parallel by - - To run scenarios in a file parallel - npx cucumber-js features/Ecommerce.feature --parallel 2 --exit
+      - We cannot run different feature files parallely with cucumber
+
+--------------------------------------
+
+- readonly in TypeScript
+    readonly means a property can only be assigned once (usually in the constructor) and cannot be modified later.
+
+- private vs public
+Private - Only inside the class
+Public - anywhere
+Why private is useful - It protects internal implementation.
+
+- Best Practice in Automation Frameworks
+Usually:
+page → private or readonly
+locators → private
+actions → public
+
+- Browser - Represents the entire browser instance. - const browser = await chromium.launch();
+            Example - Chrome, FireFox, Webkit
+- BrowserContext - Represents a separate browser session. - Think of it like an incognito window.
+            Const context = await browser.newContext();
+- Page - Represents a browser tab. -  const page = await context.newPage();

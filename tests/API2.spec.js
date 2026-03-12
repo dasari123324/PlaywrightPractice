@@ -1,5 +1,6 @@
-const {test,expect,request} = require('@playwright/test');
-const path = require('path');
+import {test,expect} from '@playwright/test';
+//import {path} from 'path';
+//const path = require('path');
 let webcontext;
 
 test.beforeAll(async({browser})=>{
@@ -23,6 +24,6 @@ test('API Testing', async()=>{
 
     await page.locator(".card-body b").first().waitFor(); 
     console.log(await page.locator(".card-body b").first().textContent());
-    await expect(page.locator(".card-body b").first()).toContainText('IPHONE 13 PRO');
+    await expect.soft(page.locator(".card-body b").first()).toContainText('IPHONE 13 PRO');
 
 });

@@ -12,6 +12,7 @@ const [newpage]=await Promise.all(
 [context.waitForEvent('page'), // This is used to handle a child window and to be used before the click event
 await documentlink.click()]
 );
+// promise.all tyo be used where we have 2 or more promises to be handled and we want to wait for all the promises to be resolved before moving to the next step
 
 const text= await newpage.locator('.red').textContent();
 console.log(text);
