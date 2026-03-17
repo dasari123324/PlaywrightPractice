@@ -1,16 +1,5 @@
-<<<<<<< HEAD
 export class APIUtils
 {
-=======
-
-
-
-    export class APIUtils
-
-
-
-    {
->>>>>>> 528fec1 (Hello)
     constructor(apicontext,payload)
     {
         this.apicontext=apicontext;
@@ -52,8 +41,4 @@ export class APIUtils
     }
 
 }
-<<<<<<< HEAD
 //module.exports = {APIUtils};
-=======
-// module.exports = {APIUtils};
->>>>>>> 528fec1 (Hello)

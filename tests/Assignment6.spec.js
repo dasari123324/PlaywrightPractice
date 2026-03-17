@@ -62,6 +62,9 @@ const userData = {...mockData.UserDetails,email: randomEmail};      // override 
         const validate = ajv.compile(schema);
         const valid = validate(responsejson);
         expect(valid).toBe(true);
+
+        const valid2 = await schemaValidator(responsejson,schema);
+        expect(valid2).toBeTruthy();
     });
 
     await test.step("Logging in via API",async()=>{

@@ -694,8 +694,6 @@ actions → public
 - BrowserContext - Represents a separate browser session. - Think of it like an incognito window.
             Const context = await browser.newContext();
 - Page - Represents a browser tab. -  const page = await context.newPage();
-<<<<<<< HEAD
-=======
 
 "What are wrapper functions in automation frameworks?"
 Wrapper functions are reusable helper methods that encapsulate lower-level operations like clicks, waits, or assertions. 
@@ -814,4 +812,3 @@ BASE_YRL in use should be set to process.env.BASE_URL
 
 
 
->>>>>>> 528fec1 (Hello)

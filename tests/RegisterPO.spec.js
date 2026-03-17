@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test';
-const {LoginPage} = require ('./PageObject/LoginPage');
-const {DashboardPage} = require ('./PageObject/DashboardPage');
-const {CartPage} = require ('./PageObject/CartPage');
-const {CheckoutPage} = require ('./PageObject/CheckoutPage');
-const {ConfirmationPage} = require('./PageObject/ConfirmationPage');
-const {MyOrdersPage} = require('./PageObject/MyOrdersPage');
+import {LoginPage}  from './PageObject/LoginPage';
+import {DashboardPage}  from './PageObject/DashboardPage';
+import {CartPage}  from './PageObject/CartPage';
+import {CheckoutPage}  from './PageObject/CheckoutPage';
+import {ConfirmationPage}  from'./PageObject/ConfirmationPage';
+import {MyOrdersPage}  from'./PageObject/MyOrdersPage';
 
 test("Registering a user", async({browser})=>{
 
