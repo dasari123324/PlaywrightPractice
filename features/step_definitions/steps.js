@@ -1,8 +1,7 @@
 import { Given,When,Then } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
 import {POManager} from '../../tests/PageObject/POManager.js';
-import playwright from 'playwright';
-import { sign } from "crypto";
+
        
 Given('the user is logged in to the eCommerce application with {string} and {string}', async function (email, password) {
     this.poManager = new POManager(this.page);

@@ -1,6 +1,10 @@
 import { expect,test,request } from "@playwright/test";
 //const {APIUtils}=require('./Utils/APIUtils');
+<<<<<<< HEAD
 import {APIUtils} from "./Utils/APIUtils";
+=======
+import { APIUtils } from "./Utils/APIUtils";
+>>>>>>> 528fec1 (Hello)
 
 const payload={userEmail: "dasarisantosh07@gmail.com", userPassword: "Qwerty@123"};
 const orderpayload={orders: [{country: "Cuba", productOrderedId: "6581cade9fd99c85e8ee7ff5"}]}

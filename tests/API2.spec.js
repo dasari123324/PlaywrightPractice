@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 import {test,expect} from '@playwright/test';
 //import {path} from 'path';
 //const path = require('path');
+=======
+//const {test,expect,request} = require('@playwright/test');
+
+import {test,expect} from "@playwright/test";
+>>>>>>> 528fec1 (Hello)
 let webcontext;
 
 test.beforeAll(async({browser})=>{

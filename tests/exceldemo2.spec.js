@@ -1,5 +1,5 @@
-const ExcelJS = require('exceljs');
-
+// const ExcelJS = require('exceljs');
+import {ExcelJs} from "exceljs";
 
 async function excelDemoTest()
 {

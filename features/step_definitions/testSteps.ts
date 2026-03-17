@@ -20,4 +20,10 @@ Given('When the User navigates to the Website.', async function ({page}) {
 
   Then('The Dashboard Page appears', function () {
     console.log(loginpage.checkDashboard());
+<<<<<<< HEAD
   });
+=======
+  });
+
+  // git repo testing
+>>>>>>> 528fec1 (Hello)

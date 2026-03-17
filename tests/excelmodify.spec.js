@@ -1,4 +1,5 @@
-const ExcelJs = require('exceljs')
+// const ExcelJs = require('exceljs')
+import {ExcelJs} from "exceljs";
 import {test,expect} from '@playwright/test'
 
 async function writeExcelTest(SearchText, ReplaceText,change, filePath) {

@@ -520,6 +520,10 @@ gets the info of the user.
       });
 
   ---------------------------- Jenkins -----------------------------
+<<<<<<< HEAD
+=======
+To open jenkins - java -jar jenkins.war --enable-future-java
+>>>>>>> 528fec1 (Hello)
 
 - Install Jenkins and configure
 - Create a new item -> Freestyle project
@@ -690,3 +694,124 @@ actions → public
 - BrowserContext - Represents a separate browser session. - Think of it like an incognito window.
             Const context = await browser.newContext();
 - Page - Represents a browser tab. -  const page = await context.newPage();
+<<<<<<< HEAD
+=======
+
+"What are wrapper functions in automation frameworks?"
+Wrapper functions are reusable helper methods that encapsulate lower-level operations like clicks, waits, or assertions. 
+They reduce code duplication, improve readability, and allow centralized handling of common logic such as waiting, 
+logging, or exception handling.
+"Where should helper functions be used — test or POM?"
+Helper utilities can be used in both tests and page objects. However, common UI actions and assertions are often placed 
+in utilities and consumed inside POM methods to keep tests concise and maintainable.
+"How do you manage many utility functions in automation frameworks?"
+Utility functions can be grouped into modules and imported using namespace imports or organized into helper classes. 
+In larger frameworks, a BasePage class is often used to centralize reusable actions and assertions.
+
+-----------------------------------------------
+
+1	git clone <repo>	Downloads the remote repository to your local machine.
+2	git pull origin main	Gets the latest code from the remote repository.
+3	git checkout -b <branch>	Creates and switches to a new feature branch.
+4	git status	Shows modified, staged, and untracked files.
+5	git add .	Adds all modified files to the staging area.
+6	git commit -m "message"	Saves staged changes to the local repository.
+7	git push origin <branch>	Pushes your changes to the remote repository.
+8	git fetch	Downloads remote updates without merging them.
+9	git merge <branch>	Merges changes from another branch into the current branch.
+10	git stash	Temporarily saves uncommitted changes.
+11	git stash pop	Restores previously stashed changes.
+12	git log	Shows the commit history.
+13	git diff	Shows differences between file versions.
+14	git branch	Lists all branches in the repository.
+15  git merge feature-branch - A merge commit will be added on top of main - > A - B - C - M (Merge Commit taken from B)
+    Merge Commit
+    Combines two branches and creates a new merge commit preserving full history.
+16 git merge -squash feature-branch - All the changes in feature branch are squashed into single commit and merged on top of main.
+      Squash and Merge
+      Combines all commits from a branch into a single commit before merging.
+17  git rebase main
+    git merge feature-branch - We are rebasing main and then merging
+      Rebase and Merge - Reapplies feature branch commits on top of the target branch to maintain a linear history
+
+git remote add origin "URL" 
+
+Real Daily Workflow for an SDET
+git pull origin main
+git checkout -b feature/playwright-tests
+git add .
+git commit -m "Added login automation tests"
+git push origin feature/playwright-tests
+Then create a Pull Request -> it will be reviewed and merged
+
+Merge Locally Using Git
+git checkout main - Switch to Main
+git pull origin main - Get Latest Changes
+git merge feature/playwright-tests - Merge your Branch
+git push origin main - Push Updated Main
+
+git init
+git remote add origin <url>
+git add .
+git commit -m "message"
+git push origin main
+Then you should see files in github
+git checkout -b "branchname"
+git add .
+git commit -m "message"
+git push origin feature branch
+Then you can see feature branch and its changes
+Then we need to create pull request and ask for merging it to main
+after that
+git pull origin main - to get merged changes to local main
+
+-----------------
+How do you reduce flaky tests in a large regression suite?
+  IDentify and run flaky tests multiple times to identify intermittency and the causes each time
+  Stabilize Locators - use ARIA 
+  Use Smart waits or exliplicit waits
+  Test Data Management
+  Retry Mechanisms
+  Logins and Environment Stability
+  A test should fail only if there is a real issue, not because of timing, data, or environment. 
+  Every flaky test reduces confidence in your regression suite.
+------------------
+For a fresh folder - 
+npm init -y
+npm init playwright@latest
+npm install -D allure-playwright
+Add ['allure-playwright'] in the reporter as an array under reporter
+allure generate ./allure-results --clean
+allure open allure-report
+
+-------------
+
+if npx playwright show-report doest work - we need to kill already running server
+lsof -i :9323 
+kill -9 pid 
+then run again
+---------------
+
+REAL BOILER PLATE SETUP 
+sudo npm install or sudo npm install -g yarn
+npx playwright test
+
+To use dotenev files - 
+have .env.qa or .env.dev files with details
+yarn add dotenv or npm install dotenv
+playwright.config.ts - 
+import dotenv from dotenv
+const env = (process.env.TEST_ENV).trim();
+dotenv.config({path:path.resolve(`.env.${env}}))
+BASE_YRL in use should be set to process.env.BASE_URL
+
+
+
+
+
+
+
+
+
+
+>>>>>>> 528fec1 (Hello)
